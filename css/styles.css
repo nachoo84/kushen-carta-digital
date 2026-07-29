@@ -95,7 +95,7 @@ h2 {
 h1 {
   margin-top: 10px;
   font-size: clamp(3rem, 16vw, 6.4rem);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .brand-info {
@@ -140,6 +140,21 @@ h1 {
     rgba(10, 10, 10, 0.9);
   backdrop-filter: blur(12px);
   box-shadow: 0 16px 42px rgba(0, 0, 0, 0.18);
+}
+
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(28px) scale(0.985);
+  transition:
+    opacity 620ms ease,
+    transform 620ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
 }
 
 .category-card h3 {
@@ -266,5 +281,13 @@ h1 {
 @media (max-width: 719px) {
   body {
     background-attachment: scroll, scroll, scroll, scroll;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-on-scroll {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }
